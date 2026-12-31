@@ -1,0 +1,52 @@
+name: Build Android APK (Inceo Music)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build Inceo Music APK (arm64-v8a)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK & NDK
+        run: |
+          ndk=$(sed -n 's/^ *ndkVersion = "\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)
+          echo "Using NDK: $ndk"
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null
+          if [ ! -d "$ANDROID_HOME/ndk/$ndk" ]; then
+            "$sdkmanager" "ndk;$ndk" > /dev/null
+          fi
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build installable APK (arm64-v8a)
+        run: |
+          ./gradlew assembleRelease -PaeriAbi=arm64-v8a --no-daemon
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk out/InceoMusic-arm64.apk
+          ls -lh out/InceoMusic-arm64.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: InceoMusic-Android-APK
+          path: out/InceoMusic-arm64.apk
+          if-no-files-found: error

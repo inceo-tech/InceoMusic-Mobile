@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.22.1)
+project("discord_jni")
+
+add_library(discord_jni SHARED discord_jni.cpp)
+if(DEFINED DISCORD_SDK_DIR)
+    target_include_directories(discord_jni PRIVATE "${DISCORD_SDK_DIR}/include")
+endif()
+find_library(log-lib log)
+target_link_libraries(discord_jni ${log-lib} dl)
+target_link_options(discord_jni PRIVATE "-Wl,-z,max-page-size=16384")
