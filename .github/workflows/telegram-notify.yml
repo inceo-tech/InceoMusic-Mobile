@@ -1,0 +1,28 @@
+name: Notify Telegram (@inceo_tech)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send update to Telegram channel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TAG: ${{ github.event.release.tag_name || 'latest' }}
+          URL: ${{ github.event.release.html_url || 'https://github.com/inceo-tech/InceoMusic-Mobile/releases/latest' }}
+          TITLE: ${{ github.event.release.name || 'Inceo Music Mobile (Android)' }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then
+            echo "TELEGRAM_BOT_TOKEN secret is not set."
+            exit 1
+          fi
+          TEXT=$(printf "🔥 <b>New Android Update: %s</b>\n\n📱 <b>Inceo Music Mobile</b> (%s) APK ab download ke liye ready hai!\n\n⬇️ <b>Download APK:</b>\n%s\n\n🌐 <b>Official Site:</b> https://inceomusic.github.io/\n💻 <b>Windows App:</b> https://github.com/inceo-tech/InceoMusic/releases/latest\n\n👨‍💻 Developer: Manish Khator | @inceo_tech" "$TITLE" "$TAG" "$URL")
+          curl -sfS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d "chat_id=@inceo_tech" \
+            -d "parse_mode=HTML" \
+            --data-urlencode "text=$TEXT" > /dev/null
+          echo "Posted to @inceo_tech!"
