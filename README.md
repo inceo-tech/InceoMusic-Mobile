@@ -74,7 +74,9 @@ Automated APK builds are configured via GitHub Actions in `.github/workflows/bui
 
 ## Credits & License
 
-- **Developer:** Manish khator
+- **Developer:** Manish Khator (Independent Musical Artist, Singer, Composer & Founder of *Dark Note Media*)
+- **Website:** [manishkhator.netlify.app](https://manishkhator.netlify.app)
 - **Telegram:** [https://t.me/inceo_tech](https://t.me/inceo_tech)
+- **Connect:** [YouTube](https://www.youtube.com/@manishkhatorofficial) · [Instagram](https://www.instagram.com/manishkhator_) · [Spotify](https://open.spotify.com/artist/7qUpebgoki6srJ09zYWH0X) · [Apple Music](https://music.apple.com/in/artist/manish-khator/1802113254) · [JioSaavn](https://www.jiosaavn.com/artist/manish-khator-songs/,hWGMHS9IbQ_) · [X](https://x.com/imanishkhator) · [Facebook](https://www.facebook.com/profile.php?id=61574032775735)
 - **License:** Distributed under the **GPL-3.0-only** license. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
 - Based on open-source software originally released under GPL-3.0. This app is not affiliated with or endorsed by Google or YouTube.
