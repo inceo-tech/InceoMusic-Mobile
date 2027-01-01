@@ -154,6 +154,6 @@ class ConnectionsModel(context: Context, private val scrobbler: Scrobbler) {
     }
 
     private companion object {
-        const val TAG = "aeri"
+        const val TAG = "inceomusic"
     }
 }

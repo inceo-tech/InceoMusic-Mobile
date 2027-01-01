@@ -77,6 +77,7 @@ import io.github.grapedjuice.ytmrs.ui.LookMode
 import io.github.grapedjuice.ytmrs.ui.LookPrefs
 import io.github.grapedjuice.ytmrs.ui.LookStyle
 import io.github.grapedjuice.ytmrs.ui.Palette
+import io.github.grapedjuice.ytmrs.ui.Rounding
 import io.github.grapedjuice.ytmrs.ui.Route
 import io.github.grapedjuice.ytmrs.ui.SettingsPage
 import io.github.grapedjuice.ytmrs.ui.ThemeSpec
@@ -107,7 +108,7 @@ internal val themeSection = SettingsSection(
     icon = PaletteIcon,
     title = R.string.set_theme,
     detail = { model -> model.look.look.collectAsState().value?.let { stringResource(it.style.title) }.orEmpty() },
-    words = "themes look aeri classic material you monet dynamic color wallpaper liquid glass transparent colors color source mode system light dark black amoled accent album art appearance corner size rounded square text size font background effect lights blur moving motion flowing plain dim bright covers hide covers cover art pictures player cover full screen now playing",
+    words = "themes look inceo music classic material you monet dynamic color wallpaper liquid glass transparent brutalist melo colors color source mode system light dark black amoled accent album art appearance corner size rounded square text size font background effect lights blur moving motion flowing plain dim bright covers hide covers cover art pictures player cover full screen now playing",
 ) { ThemePage(it) }
 
 /** The three looks, each drawn small, then light or dark, where the accent comes from, the way to the community themes, and what goes on top of any look. */
@@ -141,6 +142,23 @@ private fun ThemePage(model: AppModel) {
             ColorSource(look, prefs)
         }
         Group(stringResource(R.string.grp_themes)) {
+            val isBrutalist = look.style == LookStyle.Aeri &&
+                look.rounding == Rounding.Square &&
+                look.background == LookBackground.Plain &&
+                look.accent == AccentChoice.Fixed(FixedAccents.first())
+            NavRow(
+                PaletteIcon,
+                "Brutalist Preset",
+                if (isBrutalist) "Active · Sharp edges, pure black, high contrast" else "Melo-inspired sharp edges, pure black & crisp accent",
+                chevron = false,
+            ) {
+                prefs.use(LookStyle.Aeri)
+                prefs.setMode(LookMode.Black)
+                prefs.setRounding(Rounding.Square)
+                prefs.setBackground(LookBackground.Plain)
+                prefs.setAccent(AccentChoice.Fixed(FixedAccents.first()))
+            }
+            Divider()
             NavRow(PaletteIcon, stringResource(R.string.community_themes), stringResource(R.string.coming_soon)) { ui.go(Route.Settings(SettingsPage.CommunityThemes)) }
         }
         AppearanceGroups(model)

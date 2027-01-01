@@ -56,12 +56,24 @@ private fun AboutPage(model: AppModel) {
         Group(stringResource(R.string.app_name)) {
             NavRow(Icons.Info, stringResource(R.string.version), BuildConfig.VERSION_NAME, chevron = false) {}
             Divider()
-            NavRow(Icons.Info, "Developer", "Manish khator", chevron = false) {}
+            NavRow(Icons.Info, "Developer", "Manish Khator", chevron = false) {}
             Divider()
             NavRow(Icons.Shield, stringResource(R.string.license), stringResource(R.string.license_name)) { ui.go(Route.Settings(SettingsPage.Licenses)) }
             Divider()
             NavRow(Icons.Code, stringResource(R.string.source_code), REPO.removePrefix("https://"), trailing = Icons.External) {
                 openInBrowser(context, REPO)
+            }
+            Divider()
+            NavRow(Icons.External, "Official Website", "inceomusic.github.io", trailing = Icons.External) {
+                openInBrowser(context, WEBSITE)
+            }
+            Divider()
+            NavRow(Icons.External, "Telegram Channel", "@inceo_tech", trailing = Icons.External) {
+                openInBrowser(context, TELEGRAM)
+            }
+            Divider()
+            NavRow(Icons.External, "Artist Website", "manishkhator.netlify.app", trailing = Icons.External) {
+                openInBrowser(context, ARTIST_SITE)
             }
             Divider()
             NavRow(Icons.CirclePlay, stringResource(R.string.steps_again), stringResource(R.string.steps_again_detail), chevron = false) {
@@ -96,5 +108,8 @@ internal fun DownloadCounter(downloads: Long?) {
     }
 }
 
-/** This app's own code. */
+/** This app's own code and official links. */
 private const val REPO = "https://github.com/inceo-tech/InceoMusic-Mobile"
+private const val WEBSITE = "https://inceomusic.github.io/"
+private const val TELEGRAM = "https://t.me/inceo_tech"
+private const val ARTIST_SITE = "https://manishkhator.netlify.app"

@@ -64,7 +64,7 @@ class WidgetCommands : BroadcastReceiver() {
                 try {
                     get()
                 } catch (e: ExecutionException) {
-                    Log.w("aeri", "a widget could not reach the player: ${e.cause?.javaClass?.simpleName}")
+                    Log.w("inceomusic", "a widget could not reach the player: ${e.cause?.javaClass?.simpleName}")
                     null
                 } catch (_: java.util.concurrent.CancellationException) {
                     null

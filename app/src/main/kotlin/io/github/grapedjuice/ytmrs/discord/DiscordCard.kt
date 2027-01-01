@@ -210,6 +210,6 @@ private fun imageUrl(url: String?): String? {
 private const val PAUSED_START_MS = 4_102_444_800_000L
 private const val MAX_FIELD_LEN = 128
 private const val MAX_IMAGE_URL_LEN = 256
-private const val DEFAULT_APP_NAME = "Aeri"
-internal const val APP_ICON_URL = "https://raw.githubusercontent.com/grapedjuice/aeri-mobile/main/docs/readme/icon.png"
-internal const val PAUSED_ICON_URL = "https://raw.githubusercontent.com/grapedjuice/aeri-mobile/main/docs/readme/pause.png"
+private const val DEFAULT_APP_NAME = "Inceo Music"
+internal const val APP_ICON_URL = "https://inceomusic.github.io/assets/logo.png"
+internal const val PAUSED_ICON_URL = "https://inceomusic.github.io/assets/logo.png"

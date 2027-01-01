@@ -142,7 +142,7 @@ internal object Widgets {
                 }
             } catch (e: RuntimeException) {
                 // Only a picture in a list: a phone that will not have it keeps the one before.
-                Log.w("aeri", "no widget preview: ${e.javaClass.simpleName}")
+                Log.w("inceomusic", "no widget preview: ${e.javaClass.simpleName}")
             }
         }
     }

@@ -6,10 +6,10 @@
 
 **A clean, fast, native YouTube Music client for Android**
 
-Developed by **Manish khator**
+Developed by **Manish Khator**
 
 [![Android](https://img.shields.io/badge/Platform-Android%208.0%2B%20(arm64--v8a)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/inceo-tech/InceoMusic-Mobile/releases/latest)
-[![Release](https://img.shields.io/badge/Release-v0.0.3-FF2E63?style=for-the-badge)](https://github.com/inceo-tech/InceoMusic-Mobile/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v0.0.4-FF2E63?style=for-the-badge)](https://github.com/inceo-tech/InceoMusic-Mobile/releases/latest)
 [![Telegram](https://img.shields.io/badge/Telegram-@inceo__tech-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/inceo_tech)
 [![License](https://img.shields.io/badge/License-GPL--3.0-green?style=for-the-badge)](LICENSE)
 
@@ -36,12 +36,12 @@ Get the latest Android APK from [**Releases**](https://github.com/inceo-tech/Inc
 
 ## Features
 
-- **Modern Native UI** — Built with Kotlin & Jetpack Compose with smooth animations and dynamic cover-art backgrounds.
+- **Modern Native UI** — Built with Kotlin & Jetpack Compose with smooth animations, dynamic cover-art backgrounds, and a **1-tap Brutalist Preset** (Melo-inspired sharp edges, pure black & crisp accent).
 - **Full YouTube Music Access** — Search songs, albums, artists, playlists, Home feed, Speed dial, charts, and moods.
 - **Synced Lyrics & Sharing** — Word/line-synced lyrics, customizable alignment, timing offset, and shareable lyrics cards.
 - **Playback Controls & Effects** — Background playback, queue reordering, sleep timer, shuffle, repeat, speed & audio effects.
 - **Downloads & Library** — Save music for offline listening, manage playlists, likes, history, and stats.
-- **Extras** — Song recognition, home screen widgets, Cast support, themed monochrome launcher icon, and custom **Inceo Music** branding.
+- **Extras** — Song recognition, home screen widgets, Cast support, themed monochrome launcher icon, in-app Website/Telegram/GitHub links, and 100% **Inceo Music** branding.
 
 ---
 
